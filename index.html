@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green:#1A7A4A;--green-dark:#0D5C35;--green-light:#E8F5EE;--green-mid:#C8E6D4;
+  --soil:#3D2B1F;--soil-light:#6B4C38;--cream:#FAFAF5;--warm-white:#F5F2EB;
+  --text:#1C2B2B;--text-muted:#5A6A5A;--gold:#C8952A;--gold-light:#F5E6C8;
+  --border:#D8E8D8;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 5%;background:rgba(250,250,245,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--green);letter-spacing:-0.5px}
+.nav-logo span{color:var(--soil);font-size:11px;display:block;font-family:'DM Sans',sans-serif;font-weight:400;letter-spacing:2px;text-transform:uppercase;margin-top:-2px}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--text-muted);font-size:14px;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--green)}
+.nav-cta{background:var(--green);color:white;padding:10px 24px;border-radius:6px;font-size:14px;font-weight:600;text-decoration:none;transition:background 0.2s}
+.nav-cta:hover{background:var(--green-dark)}
+
+/* SECTIONS */
+section{padding:100px 5%}
+.container{max-width:1200px;margin:0 auto}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:64px;background:var(--cream);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;right:0;width:55%;height:100%;background:var(--green-light);clip-path:polygon(8% 0,100% 0,100% 100%,0% 100%);z-index:0}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1200px;margin:0 auto;width:100%}
+.hero-eyebrow{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--green);margin-bottom:20px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(42px,5vw,68px);font-weight:900;line-height:1.05;color:var(--text);margin-bottom:24px}
+.hero h1 em{color:var(--green);font-style:normal}
+.hero-sub{font-size:18px;line-height:1.7;color:var(--text-muted);margin-bottom:40px;max-width:480px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{background:var(--green);color:white;padding:16px 36px;border-radius:8px;font-size:16px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.2s;border:none;cursor:pointer}
+.btn-primary:hover{background:var(--green-dark);transform:translateY(-1px)}
+.btn-secondary{background:transparent;color:var(--text);padding:16px 36px;border-radius:8px;font-size:16px;font-weight:500;text-decoration:none;border:1.5px solid var(--border);display:inline-flex;align-items:center;gap:8px;transition:all 0.2s;cursor:pointer}
+.btn-secondary:hover{border-color:var(--green);color:var(--green)}
+.hero-stats{display:flex;gap:40px;margin-top:48px;padding-top:48px;border-top:1px solid var(--border)}
+.stat-item .num{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--green)}
+.stat-item .lbl{font-size:13px;color:var(--text-muted);margin-top:4px}
+.hero-visual{position:relative}
+.phone-mockup{background:var(--soil);border-radius:40px;padding:16px;box-shadow:0 40px 80px rgba(28,43,43,0.25);max-width:280px;margin:0 auto}
+.phone-screen{background:#0F1F1A;border-radius:28px;overflow:hidden;padding:20px}
+.phone-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.phone-logo{font-family:'Playfair Display',serif;font-size:16px;color:var(--green-light);font-weight:700}
+.phone-badge{background:var(--green);color:white;font-size:10px;padding:3px 8px;border-radius:20px}
+.weather-card{background:#172820;border-radius:14px;padding:16px;margin-bottom:12px}
+.weather-temp{font-size:32px;font-weight:700;color:white;font-family:'Playfair Display',serif}
+.weather-sub{font-size:11px;color:#6B9B7A;margin-top:2px}
+.weather-row{display:flex;gap:12px;margin-top:12px}
+.weather-pill{background:#1F3328;border-radius:8px;padding:8px 10px;flex:1;text-align:center}
+.weather-pill .wv{font-size:14px;font-weight:600;color:white}
+.weather-pill .wl{font-size:9px;color:#6B9B7A;margin-top:2px}
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.qa-btn{background:#172820;border-radius:10px;padding:12px;border:none}
+.qa-icon{width:24px;height:24px;background:var(--green);border-radius:6px;margin-bottom:6px;display:flex;align-items:center;justify-content:center}
+.qa-icon svg{width:14px;height:14px;fill:white}
+.qa-label{font-size:10px;color:#8BBB9A;text-align:left}
+.notif-card{background:#1A2E24;border-radius:10px;padding:12px;border-left:3px solid var(--green)}
+.notif-title{font-size:11px;font-weight:600;color:white}
+.notif-sub{font-size:10px;color:#6B9B7A;margin-top:2px}
+
+/* PROBLEM */
+.problem{background:var(--soil);color:white}
+.problem .container{text-align:center}
+.section-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--green-mid);font-weight:600;margin-bottom:16px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,52px);font-weight:700;line-height:1.15;margin-bottom:20px}
+.section-title em{color:var(--green-mid);font-style:normal}
+.section-sub{font-size:17px;line-height:1.7;color:rgba(255,255,255,0.65);max-width:620px;margin:0 auto 60px}
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left}
+.prob-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:32px}
+.prob-num{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:rgba(255,255,255,0.1);line-height:1;margin-bottom:16px}
+.prob-card h3{font-size:18px;font-weight:600;color:white;margin-bottom:12px}
+.prob-card p{font-size:15px;line-height:1.65;color:rgba(255,255,255,0.6)}
+.prob-stat{display:inline-block;background:var(--green);color:white;font-size:13px;font-weight:600;padding:4px 12px;border-radius:20px;margin-top:16px}
+
+/* SOLUTION */
+.solution{background:var(--warm-white)}
+.feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:60px}
+.feat-card{background:white;border:1px solid var(--border);border-radius:20px;padding:36px;transition:all 0.25s;position:relative;overflow:hidden}
+.feat-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--green)}
+.feat-card:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(26,122,74,0.12)}
+.feat-icon{width:52px;height:52px;background:var(--green-light);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.feat-icon svg{width:26px;height:26px;fill:var(--green)}
+.feat-card h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:12px}
+.feat-card p{font-size:15px;line-height:1.65;color:var(--text-muted)}
+.feat-tag{display:inline-block;background:var(--green-light);color:var(--green-dark);font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;margin-top:16px;letter-spacing:0.5px}
+
+/* HOW IT WORKS */
+.how{background:var(--cream)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:60px;position:relative}
+.steps::before{content:'';position:absolute;top:40px;left:12.5%;right:12.5%;height:2px;background:var(--green-mid);z-index:0}
+.step{text-align:center;position:relative;z-index:1;padding:0 16px}
+.step-circle{width:80px;height:80px;background:white;border:3px solid var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--green)}
+.step.active .step-circle{background:var(--green);color:white}
+.step h4{font-size:16px;font-weight:600;color:var(--text);margin-bottom:8px}
+.step p{font-size:14px;color:var(--text-muted);line-height:1.6}
+
+/* MARKET */
+.market{background:var(--green);color:white}
+.market-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-top:60px;background:rgba(255,255,255,0.15);border-radius:20px;overflow:hidden}
+.market-card{background:rgba(0,0,0,0.2);padding:40px 32px;text-align:center}
+.market-card.featured{background:rgba(0,0,0,0.35)}
+.market-val{font-family:'Playfair Display',serif;font-size:52px;font-weight:900;color:white;line-height:1}
+.market-sub{font-size:13px;color:rgba(255,255,255,0.6);margin-top:8px;text-transform:uppercase;letter-spacing:1px}
+.market-label{font-size:11px;font-weight:700;color:var(--green-mid);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.market-desc{font-size:14px;color:rgba(255,255,255,0.55);margin-top:12px;line-height:1.6}
+.market-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.mstat{background:rgba(255,255,255,0.1);border-radius:12px;padding:24px;text-align:center}
+.mstat-val{font-size:28px;font-weight:700;color:white;font-family:'Playfair Display',serif}
+.mstat-lbl{font-size:13px;color:rgba(255,255,255,0.6);margin-top:6px}
+
+/* TESTIMONIALS / USE CASES */
+.use-cases{background:var(--warm-white)}
+.uc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.uc-card{background:white;border:1px solid var(--border);border-radius:16px;padding:32px}
+.uc-avatar{width:52px;height:52px;border-radius:50%;background:var(--green-mid);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--green-dark);margin-bottom:20px}
+.uc-quote{font-size:15px;line-height:1.7;color:var(--text-muted);font-style:italic;margin-bottom:20px}
+.uc-name{font-weight:600;font-size:14px;color:var(--text)}
+.uc-role{font-size:13px;color:var(--text-muted)}
+.uc-crop{display:inline-block;background:var(--green-light);color:var(--green);font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;margin-top:12px}
+
+/* INVESTORS */
+.investors{background:var(--soil);color:white;text-align:center}
+.inv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px;text-align:left}
+.inv-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px}
+.inv-num{font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:var(--green-mid);margin-bottom:12px}
+.inv-label{font-size:14px;color:rgba(255,255,255,0.5);margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.inv-card h4{font-size:16px;color:white;font-weight:600;line-height:1.4}
+
+/* CTA / WAITLIST */
+.waitlist{background:var(--green-light);border-top:1px solid var(--green-mid);border-bottom:1px solid var(--green-mid)}
+.waitlist .container{text-align:center}
+.waitlist-form{display:flex;gap:12px;max-width:500px;margin:40px auto 0;flex-wrap:wrap;justify-content:center}
+.waitlist-form input{flex:1;min-width:240px;padding:16px 20px;border-radius:8px;border:1.5px solid var(--green-mid);background:white;font-size:15px;font-family:'DM Sans',sans-serif;color:var(--text);outline:none;transition:border-color 0.2s}
+.waitlist-form input:focus{border-color:var(--green)}
+.waitlist-form button{background:var(--green);color:white;padding:16px 32px;border-radius:8px;border:none;font-size:15px;font-weight:600;cursor:pointer;transition:background 0.2s;font-family:'DM Sans',sans-serif}
+.waitlist-form button:hover{background:var(--green-dark)}
+.waitlist-note{font-size:13px;color:var(--text-muted);margin-top:16px}
+.success-msg{display:none;background:var(--green);color:white;padding:16px 32px;border-radius:8px;font-weight:600;margin-top:20px;max-width:400px;margin-left:auto;margin-right:auto}
+
+/* FOOTER */
+footer{background:var(--soil);color:white;padding:60px 5% 40px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,0.1)}
+.footer-logo{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:white;margin-bottom:8px}
+.footer-logo span{color:var(--green-mid)}
+.footer-tagline{font-size:14px;color:rgba(255,255,255,0.5);margin-bottom:24px;line-height:1.6}
+.footer-col h5{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.4);margin-bottom:20px}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:10px}
+.footer-col a{text-decoration:none;color:rgba(255,255,255,0.65);font-size:14px;transition:color 0.2s}
+.footer-col a:hover{color:var(--green-mid)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:32px;font-size:13px;color:rgba(255,255,255,0.35)}
+.footer-green-badge{background:var(--green);color:white;font-size:12px;font-weight:600;padding:6px 14px;border-radius:20px}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-eyebrow{animation:fadeUp 0.5s ease 0.1s both}
+.hero h1{animation:fadeUp 0.5s ease 0.2s both}
+.hero-sub{animation:fadeUp 0.5s ease 0.3s both}
+.hero-actions{animation:fadeUp 0.5s ease 0.4s both}
+.hero-stats{animation:fadeUp 0.5s ease 0.5s both}
+.hero-visual{animation:fadeUp 0.5s ease 0.35s both}
+
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  .hero::before{display:none}
+  .hero-visual{display:none}
+  .problem-grid,.feat-grid,.uc-grid,.inv-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:32px}
+  .steps::before{display:none}
+  .market-grid,.market-stats{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">FarmerOS<span>The OS for African Farms</span></div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#market">Market</a></li>
+    <li><a href="#investors">Investors</a></li>
+    <li><a href="#waitlist">Join Waitlist</a></li>
+  </ul>
+  <a href="#waitlist" class="nav-cta">Get Early Access</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner container">
+    <div>
+      <p class="hero-eyebrow">Launching in Ghana · 2025</p>
+      <h1>The <em>Operating System</em> for African Farms</h1>
+      <p class="hero-sub">FarmerOS digitises every farm on the continent. Record data. Access credit. Reach institutional buyers. Backed by AI — built for smallholder farmers.</p>
+      <div class="hero-actions">
+        <a href="#waitlist" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Join the Waitlist
+        </a>
+        <a href="#features" class="btn-secondary">See How It Works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="num">60M+</div><div class="lbl">African Farm Households</div></div>
+        <div class="stat-item"><div class="num">$18.4B</div><div class="lbl">Agritech TAM by 2030</div></div>
+        <div class="stat-item"><div class="num">&lt;5%</div><div class="lbl">Access Formal Credit Today</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          <div class="phone-header">
+            <span class="phone-logo">FarmerOS</span>
+            <span class="phone-badge">LIVE</span>
+          </div>
+          <div class="weather-card">
+            <div class="weather-temp">29°C</div>
+            <div class="weather-sub">Brong-Ahafo Region · Clear Sky</div>
+            <div class="weather-row">
+              <div class="weather-pill"><div class="wv">68%</div><div class="wl">Humidity</div></div>
+              <div class="weather-pill"><div class="wv">12%</div><div class="wl">Rain Risk</div></div>
+              <div class="weather-pill"><div class="wv">Good</div><div class="wl">Planting</div></div>
+            </div>
+          </div>
+          <div class="quick-actions">
+            <div class="qa-btn">
+              <div class="qa-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+              <div class="qa-label" style="font-size:10px;color:#8BBB9A">Log Expense</div>
+            </div>
+            <div class="qa-btn">
+              <div class="qa-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
+              <div class="qa-label" style="font-size:10px;color:#8BBB9A">Log Harvest</div>
+            </div>
+            <div class="qa-btn">
+              <div class="qa-icon"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div>
+              <div class="qa-label" style="font-size:10px;color:#8BBB9A">Farm Report</div>
+            </div>
+            <div class="qa-btn">
+              <div class="qa-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20"/></svg></div>
+              <div class="qa-label" style="font-size:10px;color:#8BBB9A">Marketplace</div>
+            </div>
+          </div>
+          <div class="notif-card">
+            <div class="notif-title">AI Alert: Apply top-dress fertilizer</div>
+            <div class="notif-sub">Maize is at 7 weeks — optimal application window</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="container">
+    <p class="section-label">The Problem</p>
+    <h2 class="section-title">Africa's farms are productive.<br><em>The system around them is broken.</em></h2>
+    <p class="section-sub">Over 60 million farm households across Africa operate without the data, tools, or connections they need to grow. The result: a continent spending $50 billion a year importing food it could produce.</p>
+    <div class="problem-grid">
+      <div class="prob-card">
+        <div class="prob-num">01</div>
+        <h3>No Data, No Credit</h3>
+        <p>Farmers don't maintain structured records. Without verifiable production history, banks refuse to lend — regardless of actual farm performance.</p>
+        <span class="prob-stat">&lt;5% access formal credit</span>
+      </div>
+      <div class="prob-card">
+        <div class="prob-num">02</div>
+        <h3>Reactive, Not Planned</h3>
+        <p>Planting, fertilizing, and harvesting decisions are made on guesswork. Missed input windows cost farmers an estimated 20–35% of potential yield every season.</p>
+        <span class="prob-stat">20–35% yield loss</span>
+      </div>
+      <div class="prob-card">
+        <div class="prob-num">03</div>
+        <h3>Invisible to Buyers</h3>
+        <p>Farmers are disconnected from institutional buyers. Middlemen capture most of the value. Farmers receive only 30–50 cents of every dollar their produce generates.</p>
+        <span class="prob-stat">30–50¢ of every $1</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION / FEATURES -->
+<section class="solution" id="features">
+  <div class="container">
+    <p class="section-label" style="color:var(--green)">The Solution</p>
+    <h2 class="section-title" style="color:var(--text)">Five modules.<br>One complete farm operating system.</h2>
+    <p class="section-sub" style="color:var(--text-muted);margin:0 0 0">FarmerOS integrates every tool a farm needs into a single mobile-first platform, giving farmers, lenders, and buyers the data they all need.</p>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3>Farm Management &amp; Ledger</h3>
+        <p>Log every expense, harvest, and sale. FarmerOS auto-generates quarterly profit and loss statements, expense reports, and production analytics — building a bankable financial history from day one.</p>
+        <span class="feat-tag">Farm OS</span>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <h3>AI Agronomic Advisor</h3>
+        <p>Customised push notifications guide each farmer through their full crop cycle — land prep, planting windows, fertilizer schedules, irrigation, pest alerts, and harvest readiness. Supports both crop and livestock farmers.</p>
+        <span class="feat-tag">AI Guide</span>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 116.71-9h1.79a4.5 4.5 0 110 9z"/></svg>
+        </div>
+        <h3>Weather Intelligence Dashboard</h3>
+        <p>Hyper-local weather data drawn from each farm's GPS coordinates. Live temperature, humidity, rainfall probability, wind, and 14-day forecasts — with AI-powered farming advisories triggered by conditions.</p>
+        <span class="feat-tag">Weather</span>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3>Geospatial Farm Mapping</h3>
+        <p>Farmers register their farms with Google Maps integration — live GPS pin or drag-and-drop placement. The platform verifies farm boundaries, calculates acreage, and creates a permanent geospatial record that unlocks credit eligibility.</p>
+        <span class="feat-tag">GeoMap</span>
+      </div>
+      <div class="feat-card" style="grid-column:span 2">
+        <div class="feat-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18"/></svg>
+        </div>
+        <h3>Institutional Produce Marketplace</h3>
+        <p>Farmers list available produce, seasonal harvest forecasts, and pricing. Wholesalers, exporters, food processors, and hotel procurement teams search and filter by crop, location, and availability. A live map view provides regional supply visibility — enabling buyers to plan months in advance and farmers to access fair market prices without intermediaries.</p>
+        <span class="feat-tag">Marketplace</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="container">
+    <p class="section-label" style="color:var(--green)">How It Works</p>
+    <h2 class="section-title" style="color:var(--text);text-align:center">From invisible farm to<br>bankable enterprise in four steps.</h2>
+    <div class="steps">
+      <div class="step active">
+        <div class="step-circle">1</div>
+        <h4>Register Your Farm</h4>
+        <p>Pin your location, select your crops, enter your farm size. Verified in minutes.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">2</div>
+        <h4>Log Your Operations</h4>
+        <p>Record expenses, harvests, and sales. The AI tracks your season and sends smart alerts.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">3</div>
+        <h4>Build Your Record</h4>
+        <p>FarmerOS generates your financial statements. Banks use this to assess your credit.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">4</div>
+        <h4>Reach Buyers</h4>
+        <p>List produce on the marketplace. Connect directly with institutional buyers. Cut out middlemen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section class="market" id="market">
+  <div class="container">
+    <p class="section-label" style="color:var(--green-mid)">Market Opportunity</p>
+    <h2 class="section-title">A $18.4B opportunity.<br>A continent ready for it.</h2>
+    <div class="market-grid">
+      <div class="market-card">
+        <div class="market-label">TAM</div>
+        <div class="market-val">$18.4B</div>
+        <div class="market-sub">by 2030</div>
+        <div class="market-desc">Total addressable African agritech platform market across 60M+ farm households.</div>
+      </div>
+      <div class="market-card featured">
+        <div class="market-label">SAM</div>
+        <div class="market-val">$3.1B</div>
+        <div class="market-sub">5 target markets</div>
+        <div class="market-desc">Ghana, Nigeria, Kenya, Ivory Coast, and Tanzania — serviceable with our mobile-first platform.</div>
+      </div>
+      <div class="market-card">
+        <div class="market-label">SOM — Ghana</div>
+        <div class="market-val">$680M</div>
+        <div class="market-sub">Year 3 target</div>
+        <div class="market-desc">8% penetration of Ghana's 2.7M farm households via cooperatives and B2B2F distribution.</div>
+      </div>
+    </div>
+    <div class="market-stats">
+      <div class="mstat"><div class="mstat-val">60%</div><div class="mstat-lbl">of Africa's workforce in agriculture</div></div>
+      <div class="mstat"><div class="mstat-val">$50B</div><div class="mstat-lbl">Africa spends annually on food imports</div></div>
+      <div class="mstat"><div class="mstat-val">80%</div><div class="mstat-lbl">of farms are smallholder operations</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="use-cases">
+  <div class="container">
+    <p class="section-label" style="color:var(--green)">Who It's For</p>
+    <h2 class="section-title" style="color:var(--text)">Built for every farmer,<br>trusted by every stakeholder.</h2>
+    <div class="uc-grid">
+      <div class="uc-card">
+        <div class="uc-avatar">AK</div>
+        <p class="uc-quote">"For the first time I can show a bank exactly what my farm produces and what it earns. I got my first loan this season."</p>
+        <div class="uc-name">Ama Korantema</div>
+        <div class="uc-role">Smallholder Farmer, Brong-Ahafo</div>
+        <span class="uc-crop">Maize + Tomatoes</span>
+      </div>
+      <div class="uc-card">
+        <div class="uc-avatar">KB</div>
+        <p class="uc-quote">"We now source directly from 40 verified farms on FarmerOS. Supply is consistent and we know exactly what is coming and when."</p>
+        <div class="uc-name">Kofi Boateng</div>
+        <div class="uc-role">Procurement Manager, Accra Food Processor</div>
+        <span class="uc-crop">Institutional Buyer</span>
+      </div>
+      <div class="uc-card">
+        <div class="uc-avatar">SA</div>
+        <p class="uc-quote">"FarmerOS gives us the verified farm data we have always needed to lend confidently to smallholder farmers. It changes our risk model completely."</p>
+        <div class="uc-name">Seun Adeyemi</div>
+        <div class="uc-role">Agricultural Lending Director, MFI Partner</div>
+        <span class="uc-crop">Financial Partner</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTORS -->
+<section class="investors" id="investors">
+  <div class="container">
+    <p class="section-label">For Investors</p>
+    <h2 class="section-title" style="color:white">Why FarmerOS wins.</h2>
+    <p class="section-sub">We are not building a feature. We are building Africa's agricultural data infrastructure — the layer that unlocks financing, trade, and productivity at continental scale.</p>
+    <div class="inv-grid">
+      <div class="inv-card">
+        <div class="inv-num">$750K</div>
+        <div class="inv-label">Seed Raise</div>
+        <h4>Ghana beachhead — 5,000 farmers by Month 12, Series A at Month 18</h4>
+      </div>
+      <div class="inv-card">
+        <div class="inv-num">4x</div>
+        <div class="inv-label">Revenue Streams</div>
+        <h4>SaaS subscriptions, marketplace commissions, financial services, and data products</h4>
+      </div>
+      <div class="inv-card">
+        <div class="inv-num">$4.2M</div>
+        <div class="inv-label">Year 3 ARR</div>
+        <h4>Ghana-only projection. Nigeria and Kenya expansion in Year 3 drives additional upside</h4>
+      </div>
+      <div class="inv-card">
+        <div class="inv-num">∞</div>
+        <div class="inv-label">Network Effects</div>
+        <h4>More farms → more data → better AI → better credit scores → more buyers → more farms</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST / CTA -->
+<section class="waitlist" id="waitlist">
+  <div class="container">
+    <p class="section-label" style="color:var(--green)">Early Access</p>
+    <h2 class="section-title" style="color:var(--text)">Be the first farm on FarmerOS.</h2>
+    <p class="section-sub" style="color:var(--text-muted)">We are launching in Ghana in 2025. Join the waitlist to get early access, be part of our pilot programme, and shape the platform from the ground up.</p>
+    <form class="waitlist-form" onsubmit="handleWaitlist(event)">
+      <input type="email" id="wl-email" placeholder="Enter your email address" required>
+      <button type="submit">Join Waitlist</button>
+    </form>
+    <div class="success-msg" id="success-msg">You are on the list. We will be in touch soon.</div>
+    <p class="waitlist-note">No spam. No commitment. We will reach out when we are ready to onboard your farm.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Farmer<span>OS</span></div>
+        <p class="footer-tagline">The Operating System for African Farms.<br>Beachhead: Ghana · Expanding across Africa.</p>
+        <span class="footer-green-badge">Launching 2025</span>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#features">Farm Ledger</a></li>
+          <li><a href="#features">AI Advisor</a></li>
+          <li><a href="#features">Marketplace</a></li>
+          <li><a href="#features">Farm Map</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#market">About</a></li>
+          <li><a href="#investors">Investors</a></li>
+          <li><a href="#waitlist">Careers</a></li>
+          <li><a href="#waitlist">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Markets</h5>
+        <ul>
+          <li><a href="#">Ghana</a></li>
+          <li><a href="#">Nigeria</a></li>
+          <li><a href="#">Kenya</a></li>
+          <li><a href="#">Ivory Coast</a></li>
+          <li><a href="#">Tanzania</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 FarmerOS. All rights reserved.</span>
+      <span>The OS for African Farms</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function handleWaitlist(e){
+  e.preventDefault();
+  const email=document.getElementById('wl-email').value;
+  if(email){
+    document.querySelector('.waitlist-form').style.display='none';
+    const msg=document.getElementById('success-msg');
+    msg.style.display='block';
+  }
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth'})}
+  });
+});
+</script>
+</body>
+</html>
